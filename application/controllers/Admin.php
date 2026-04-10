@@ -675,7 +675,7 @@ function get_csv_file()
 	}
 	$uploaded_csv_file_path = 'uploads/'.$ci->session->userdata('import_filename');
 	$csv_data = file_get_contents($uploaded_csv_file_path);
-	//$csv_data .= "\n"; //adding a newline to the file to make sure parsecsv lib also imports the last line in the file (bug)
+	$csv_data .= "\n"; //adding a newline to the file to make sure parsecsv lib also imports the last line in the file (bug)
 	$csv_data = file_put_contents($uploaded_csv_file_path, $csv_data);
 	$ci->load->library('parsecsv', NULL, 'csv');
 	$ci->csv->delimiter = ';';

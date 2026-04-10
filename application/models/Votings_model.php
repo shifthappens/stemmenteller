@@ -50,7 +50,7 @@ class Votings_model extends CI_Model {
                     ->order_by('voting_datetime', 'desc')
                     ->get('votings');
         else
-            return $this->db->get_where('votings', array('votings_id' => $id), 0, 1)->row();
+            return $this->db->get_where('votings', array('voting_id' => $id), 0, 1)->row();
     }
 
     public function insert($newvoting)
